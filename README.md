@@ -1,23 +1,28 @@
-## Berry–Esseen constant (19). Remove the asterisk at Esseen’s bound
+# Two-point optimality in the i.i.d. Berry–Esseen inequality
 
-Could we remove the asterisk from the sharp upper bound for the i.i.d. Berry–Esseen constant?
+**Bartosz Kołodziejek and Kacper Rodziewicz**
 
-Bartosz Kołodziejek and I have formalized a stronger statement in Lean. In the notation of [19](https://teorth.github.io/optimizationproblems/constants/19a.html), fix the sample size $n$ and maximize $\sqrt n\,\Delta_n/\beta_3$ over the admissible laws. Call this supremum $A_n$ and its restriction to standardized Bernoulli laws $B_n$. We prove
+[One-page statement and bounds for the first thirty sample sizes](sharp-result.pdf) · [Five-page proof sketch](proof-sketch.pdf)
+
+For a centered law of variance one and finite third absolute moment $\rho$, let $\Delta_n$ be the Kolmogorov distance from the standard normal law of the sum of $n$ independent copies divided by $\sqrt n$. Let $C_n$ be the supremum of $\sqrt n\,\Delta_n/\rho$ over these laws, and $C_Q(n)$ its restriction to two-point laws. Then
 
 $$
-A_n=B_n<c_E\quad(n\ge1),\qquad \lim_{n\to\infty} A_n=\sup_{n\ge1} A_n=c_E.
+C_n=C_Q(n)<C_E=\frac{3+\sqrt{10}}{6\sqrt{2\pi}}\quad(n\ge 1),\qquad
+\lim_{n\to\infty} C_n=\sup_{n\ge1}C_n=C_E.
 $$
 
-Thus every individual sample size reduces to a binomial problem. Taking the supremum over $n$ gives Zolotarev’s conjecture in the normalization of the page.
+The supremum over all sample sizes is the [Berry–Esseen constant, problem 19](https://teorth.github.io/optimizationproblems/constants/19a.html). For each fixed sample size the first equality reduces the optimization over laws to a finite family of one-dimensional binomial problems.
 
-We are preparing a new Lean formalization and a new manuscript for arXiv. For now, we give a short sketch of the proof checked in the run linked below.
+## Lean 4
 
-[One-page statement and bounds for n = 1–30](https://github.com/rodziewiczk/berry-esseen-c19/blob/main/sharp-result.pdf) · [Five-page proof sketch](https://github.com/rodziewiczk/berry-esseen-c19/blob/main/proof-sketch.pdf)
+[Full source at the verified commit](https://github.com/rodziewiczk/zolotarev-palomar/tree/449be8ab63350f463e8dd586dd1cc94b0fc54c35) · [Definitions and statement](https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35/Challenge.lean#L23-L91) · [Proof](https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35/Solution.lean) · [Palomar verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49125707976/job/151116935598)
 
-[Full Lean source](https://github.com/rodziewiczk/zolotarev-palomar/tree/449be8ab63350f463e8dd586dd1cc94b0fc54c35) · [Formal statement](https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35/Challenge.lean#L23-L91) · [Proof](https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35/Solution.lean) · [Full Palomar verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49125707976/job/151116935598)
+The sketch follows the proof of `SharpIID.zolotarev` at this commit. We are preparing a new Lean formalization and a new manuscript for arXiv.
 
-Palomar’s automated verification passed for `SharpIID.zolotarev` at commit `449be8ab` (submission `pgidu3rv4ylr`). We have requested registration and will add the permanent entry link as soon as it appears. In the meantime, would you be willing to sign off on the change on the strength of the formalization and the public run?
+## Supplementary results
 
-The numerical table and the asymptotic expansion on the one-page sheet are separate from the Lean statement. This updates the evidence for the sharp bound without changing the historical entries for earlier bounds. I found no open PR touching `constants/19a.md` when preparing the change on 13 December 2026.
+The [numerical enclosures](values/) and the [second-order expansion, Theorem 9.1 and Corollary 9.3](https://hexagonmath.org/2610.00147v3) on the one-page sheet are separate from the formalized theorem.
 
-We used OpenAI Codex extensively in developing the proof, producing Lean code and preparing this submission.
+The [TeX sources](src/) can be compiled with Tectonic. In that directory, run `python values.py` with ReportLab installed, then `tectonic --outdir .. sharp-result.tex` and `tectonic --outdir .. proof-sketch.tex`.
+
+OpenAI Codex was used extensively in the proof development, the Lean formalization and the preparation of these notes.

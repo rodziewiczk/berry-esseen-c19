@@ -1,0 +1,30 @@
+\sect{5. Short sums and the strict upper bound}
+For \(3\le n\le18\) one repeats the localization and random-threshold comparison with separate estimates at each sample size. At the shortest sample sizes, bounding the error in a characteristic function by its modulus alone loses too much. A bound on the real part of that error, say \(u\), restricts its projection onto any given direction. Indeed,
+\[
+ \operatorname{Re}(e^{-i\theta}u)
+ \le \cos\theta\,\operatorname{Re}u+
+ |\sin\theta|\sqrt{|u|^2-(\operatorname{Re}u)^2}.
+\]
+The cut and the bounds on the two conditional variances can then be chosen on smaller parameter intervals.
+
+For \(n=1\) majorize a half-line indicator by \(a+bx+cx^2+d|x|^3\). Its expectation is \(a+c+d\rho\). In the critical range the \src{OneTangent}{contact points} have product \(-1\), so the Bernoulli law supported on them saturates the integrated comparison.
+
+For \(n=2\) write \(H=-2b,\ I=\ind_{\{X+b>0\}},\ m=\E I\). With opposite signs, the sign of the sum of the two translated variables is decided by the larger radius. Consequently for every nondecreasing \(f:[0,\infty)\to[0,1]\),
+\[
+ \PP(S_2>-2b)\ge m^2+2\operatorname{Cov}\big(I,f(|X+b|)\big).
+\]
+Indeed, on a mixed pair the difference of the two \(f\)-values, positive side first, is bounded by the indicator of a strict win. This \src{TwoOrdering}{ordering inequality} retains the ties correctly. Choosing the radial test to fit the two contact points and completing the square in \(m\) reduces the central case to one-variable bounds. The outer ranges admit direct moment bounds.
+
+\lead{The binomial inequality}
+It remains to use the strict two-point bound of Schulz, also proved in the formalization. For an interior jump set \(a=k/n,\ M=na(1-a)\). By reflection take \(p\ge a\). If \(t^2=2D_{\rm KL}(a\Vert p)/(a(1-a))\), \(t\ge0\), then
+\[
+ \PP_p(Y=k)=\PP_a(Y=k)e^{-Mt^2/2}.
+\]
+Write \(F_p(k)=\PP_p(Y\le k)\). Differentiating the binomial sum makes consecutive terms cancel, leaving
+\[
+ \frac{d}{dp}F_p(k)=-\frac{n-k}{1-p}\PP_p(Y=k).
+\]
+The derivative of \(\Phi(-\sqrt M\,t)\) contains the same exponential factor. It is therefore natural to study
+\[
+ F_p(k)-\Phi(-\sqrt M\,t)-f(t)\PP_p(Y=k).
+\] After division by the jump, the \src{SchulzResidual}{derivative test} for upper and lower barriers involves only scalar functions. Comparing the entropy coordinate with the true normal argument gives the \src{SchulzSides}{two one-sided bounds}. Treating the endpoint jumps separately yields strict inequality at each jump. By attainment in (1), \(\CQ<\CE\). The lower bound in Section 2 now gives both the limit and the supremum. \(\square\)

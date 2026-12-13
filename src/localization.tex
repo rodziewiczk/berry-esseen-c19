@@ -1,0 +1,35 @@
+\sect{2. Localization of a putative counterexample}
+To prove (2), put \(m=\E X_+=\E X_-\). Cauchy's inequality gives
+\(m^2/P+m^2/Q\le1\), so \(m\le r\). On each ray \(u\ge0\), interpolate a function \(f\) by the quadratic through \(f(0)\) tangent to \(f\) at the corresponding radius \(Q/r\) or \(P/r\). If \(f'''\ge0\), the interpolation error has the sign of \(u(u-a)^2\), where \(a\) is the radius. In particular the linear coefficient is at most \(f'(0)\). Apply this on the two rays to
+\[
+ f_\pm(u)=u^3/6+|t|^{-3}\operatorname{Re}\{c(e^{\pm itu}-1)\},
+ \qquad |c|=1,\quad t\ne0 .
+\]
+The two linear coefficients sum to a nonpositive number. Replacing \(m\) by \(r\) can therefore only decrease the integral of the interpolant, and the quadratic terms are unchanged. The resulting integral is exact for \(Q_P\). Varying \(c\) proves (2).
+
+\lead{The lattice scale}
+For \(n\ge19\) a \src{UniformLower}{binomial lower bound} gives
+\[
+ \CQ\ge c_n=\CE-0.0423/n\ge0.4075 .
+\]
+For \(19\le n<48\) one may exhibit a jump for each \(n\). Thereafter a small displacement of \(p\) from a choice with \(np\) integral suffices. To estimate \(D_n\) from above, majorize the step \(\ind_{[0,\infty)}(y)\) at \(y=(H-S_n)/D\) by the \src{ExtractedMajorant}{Beurling majorant}
+\[
+ W(y)=\left(\frac{\sin\pi y}{\pi}\right)^2
+ \left\{\frac1y+\sum_{j\ge0}\frac1{(y-j)^2}\right\}.
+\]
+At every integer, including zero, the continuous extension agrees with the step. Thus for \(Q_P\) at a jump there is no smoothing loss at \(D=1/r\), the lattice span.
+
+In the Prawitz inversion formula one can increase \(D\) by a multiple of \(\delta\). At low frequencies telescope the difference of the \(n\)th powers using (2) and the decay of the remaining factors. Near the other end of the band use
+\(1-|\chi_X(t)|^2=\E[1-\cos t(X-X')]\) with an independent copy \(X'\).
+The increase in \(D\) moves the band edge away from the first lattice frequency. Its cost and the replacement error must both fit within \(c_n\delta\).
+
+\lead{Dependence on the threshold}
+Write \(w=(nPQ)^{-1/2},\ z=Hr,\ x=wz\). In the central range, after the change of frequency \(s=wu/(2\pi)\), the low-frequency term for the matched law contains
+\[
+ K_2(s)\{e^{-2\pi i sP}(Q+Pe^{2\pi i s})\}^n ,
+\]
+where \(K_2\) is twice the Prawitz kernel. Before applying the phase \(e^{-iux}\) and taking absolute values, \src{ProjectVector}{subtract from this product} the function
+\[
+ e^{-u^2/2}\left\{\frac58+i\left(\frac{2}{wu}-\frac{w(2u+u^3)}{24}\right)\right\}.
+\]
+The pole cancels the normal inversion term. The remaining Gaussian integrals are explicit. This leaves an error bound independent of \(H\), while retaining the signed dependence on \(H\) in the main term.

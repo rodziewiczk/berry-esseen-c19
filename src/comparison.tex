@@ -1,0 +1,39 @@
+\noindent
+In fact the \src{ProjectPeak}{Gaussian contribution}, apart from its normalizing factor, satisfies
+\[
+ e^{-x^2/2}\left\{\frac58-\frac{wx(5-x^2)}{24}\right\}
+ \le\frac58+w^2\left(-\frac{5z}{24}-\frac{5z^2}{16}\right)_+ .
+\]
+The possible gain is confined to \(-2/3<z<0\). Combining this estimate with the bounds on the remaining integral gives the following \src{ProjectBudget}{localization lemma}. For \(n\ge19\), a strict improvement over \(\CQ\) requires
+\begin{equation}
+ 0.376\le P\le0.46,\quad -2/3\le Hr\le0,\quad
+ \delta+10(P-0.419)^2\le0.016 .
+\end{equation}
+Large third moments are excluded by a separate smoothing estimate. On the bounded range one encloses the scalar integrals by Taylor bounds near zero and interval estimates away from zero, uniformly down to \(w=0\).
+
+\medskip
+\sect{3. A binomial count at a random threshold}
+Cut the law at \(-0.26\) and put \(I=\ind_{\{X>-0.26\}},\ p=\PP(I=1),\ q=1-p\). Divide by the distance between the two conditional means. In these units
+\[
+ X=\frac{I-p+U}{\sqrt V},\quad \E(U\mid I)=0,\quad
+ V=v+s,\quad v=pq,\quad s=qs_0+ps_1,\quad s_i=\E(U^2\mid I=i).
+\]
+In general \(p\ne P\). The cubic interpolation error on each ray controls the squared distance to its contact point away from zero. The deficit \(r-m\) also controls mass near zero. Integrating the resulting \src{ProjectControl}{pointwise bounds} in (3) gives
+\(0.379\le p\le0.48,\ s\le0.133V,\ s_0\le0.038V\).
+
+Take independent pairs \((A_i,B_i)\) with the two conditional laws of \(U\) as marginals, in the order \(I=0,1\). Their coupling is free. Almost surely
+\(A_i\le\eta\le1+B_i\), where \(\eta=p-0.26\sqrt V\). Put
+\[
+ W_j=\sum_{i\le j} B_i+\sum_{i>j} A_i,\qquad T_j=j+W_j,\qquad
+ t=np+d,\quad d=H\sqrt V .
+\]
+For \(J\sim\bin(n,p)\) independent of all pairs, conditioning on the number of upper observations gives \(\PP(S_n\le H)=\PP(T_J\le t)\). The path \(T_j\) is nondecreasing. Choosing its last point below \(t\) would bias the noise at the crossing.
+
+Instead insert between \(T_{i-1}\) and \(T_i\) the point
+\[
+ D_i=i-1+\eta+W_{i-1}-A_i,\qquad L=\#\{i:D_i\le t\}.
+\]
+The event \(i\le L\) omits the entire \(i\)th pair. Hence in the telescoping sum for \(W_L-W_0\) each increment \(\ind_{\{D_i\le t\}}(B_i-A_i)\) has mean zero. The same argument for squares gives
+\[
+ \E W_L=0,\qquad \E W_L^2=ns+(s_1-s_0)(\E L-np).
+\]

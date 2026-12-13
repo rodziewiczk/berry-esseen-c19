@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{203E56}\definecolor{sea}{HTML}{00685E}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=black,pdftitle={Two-point optimality in the i.i.d. Berry–Esseen inequality},pdfauthor={Bartosz Kołodziejek and Kacper Rodziewicz}]{hyperref}
+\newcommand{\rooturl}{https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35}
+\newcommand{\src}[2]{\href{\rooturl/Proof/#1.lean}{#2}}
+\newcommand{\CE}{C_{\mathrm E}}
+\newcommand{\CQ}{C_Q(n)}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sect}[1]{\par\noindent{\large\bfseries\color{ink}#1\par}\nobreak\vspace{7pt}\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\medskip\noindent\textit{#1.}\enspace\ignorespaces}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\footnotesize\sffamily\color{ink} TWO-POINT OPTIMALITY\quad / \quad PROOF SKETCH}
+\fancyhead[R]{\footnotesize\sffamily\color{ink} KOŁODZIEJEK \enspace AND \enspace RODZIEWICZ}
+\fancyfoot[C]{\small\thepage}
+\linespread{1.14}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.7em}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{center}
+{\LARGE\bfseries\color{ink} Two-point optimality in the i.i.d.\\[2pt] Berry–Esseen inequality\par}
+\vspace{7pt}
+{\large Bartosz Kołodziejek and Kacper Rodziewicz\par}
+\end{center}
+\noindent
+Let \(X_1,\ldots,X_n\) be independent copies of \(X\), with \(\E X=0\), \(\E X^2=1\) and
+\(\rho=\E|X|^3<\infty\). For \(S_n=\sum X_i\) write
+\[
+ D_n(X,H)=\sqrt n\,\{\PP(S_n\le H)-\Phi(H/\sqrt n)\},
+ \qquad C_n=\sup_{X,H} D_n(X,H)/\rho .
+\]
+Here \(\Phi\) is the standard normal distribution function. Reflection and passage to a left limit show that taking the absolute value gives the same supremum. Let \(\CQ\) denote its restriction to \(Q_p\), the law of \((I-p)/\sqrt{pq}\), where \(I\) is Bernoulli with parameter \(p\in(0,1)\) and \(q=1-p\). Its third absolute moment is \(B(p)=(p^2+q^2)/\sqrt{pq}\).
+
+\lead{\textbf{\href{\rooturl/Solution.lean}{Theorem}}} For every \(n\ge1\),
+\[
+ C_n=\CQ<\CE,\qquad
+ \lim_{n\to\infty} C_n=\sup_{n\ge1}C_n=\CE=\frac{3+\sqrt{10}}{6\sqrt{2\pi}} .
+\]
+For \(Y\sim\bin(n,p)\), the positive discrepancy is largest at a jump. Thus
+\begin{equation}
+ \CQ=\max_{0<p<1}\max_{0\le k\le n}
+ \frac{\sqrt n}{B(p)}
+ \left\{\PP(Y\le k)-\Phi\left(\frac{k-np}{\sqrt{npq}}\right)\right\}.
+\end{equation}
+Indeed, every branch extends continuously by zero to the endpoints. The assertion at fixed \(n\) therefore identifies an extremal law. Taking the supremum in \(n\) settles Zolotarev's conjecture.
+
+\medskip
+\sect{1. Two choices of a two-point law}
+Suppose that \(D_n(X,H)>\CQ\rho\). We shall compare \(X\) with two Bernoulli laws. The first is chosen to approximate its characteristic function. The second keeps track of which observations lie on either side of a fixed cut. The distinction matters even for a perturbation of a two-point law. Splitting an atom of mass \(a\) equally between two points at distance \(\varepsilon\) on either side changes the distribution function at the atom by \(a/2\), however small \(\varepsilon\) is.
+
+Put \(P=\E X_-^2,\ Q=\E X_+^2=1-P,\ r=\sqrt{PQ}\), and \(\delta=\rho-B(P)\).
+The law \(Q_P\) gives masses \(P,Q\) to \(Q/r,-P/r\) respectively. It has the same second moment on each half-line as \(X\). If \(\chi\) denotes a characteristic function, then
+\begin{equation}
+ \delta\ge0,\qquad |\chi_X(t)-\chi_{Q_P}(t)|\le \tfrac16\delta\,|t|^3 .
+\end{equation}
+In particular equality of the third absolute moments already forces \(X\sim Q_P\). The excess \(\delta\) is precisely the quantity that occurs on the right when we compare the proposed bound with its value for the matched law.
+
+\medskip\par\noindent{\footnotesize\textit{Formalization.} The links in this sketch refer to the \href{https://github.com/rodziewiczk/zolotarev-palomar/tree/449be8ab63350f463e8dd586dd1cc94b0fc54c35}{Lean sources} at commit \texttt{449be8ab}. The \href{\rooturl/Challenge.lean\#L23-L91}{definitions and statement} and the \href{\rooturl/Solution.lean\#L9-L18}{proof of \texttt{SharpIID.zolotarev}} are given separately.\par}
+\clearpage
+\input{localization}
+\clearpage
+\input{comparison}
+\clearpage
+\input{estimates}
+\clearpage
+\input{endpoints}
+\end{document}

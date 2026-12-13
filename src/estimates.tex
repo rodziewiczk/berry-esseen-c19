@@ -1,0 +1,31 @@
+\sect{4. The cost of the random threshold}
+For \(T_J\le t\) we have \(J\le L\). If \(J=L\), then \(J\le t-W_L\). If \(J<L\), the spare unit in \(J\le L-1\) absorbs all but the excess of \(T_L-t\) over one. Since \(T_L-D_L=1+B_L-\eta\), in both cases
+\[
+ J\le t-W_L+R,\qquad
+ R=\sum_{i:D_i\le t}\big(B_i-\eta-(t-D_i)\big)_+ .
+\]
+This \src{Zolotarev/Displacement}{deterministic implication} makes the binomial threshold independent of \(J\). Condition on the pairs, apply (1) at that threshold and use \(\Phi'\le\varphi(0)=1/\sqrt{2\pi}\) for the displacement \(R\). With \(g(y)=\Phi((d-y)/\sqrt{nv})\) we obtain
+\begin{equation}
+ D_n(X,H)\le\CQ B(p)+\frac{\varphi(0)}{\sqrt v}\E R
+   +\sqrt n\left\{\E g(W_L)-\Phi\left(\frac d{\sqrt{nV}}\right)\right\}.
+\end{equation}
+
+\lead{The overshoot}
+Couple the pairs so that \(A_i\le a,\ B_i\ge-b\) hold simultaneously with probability \(\gamma>0\), for suitable \(a+b<1\). If \(i<j\) both satisfy these conditions, then
+\(D_j-D_i\ge1+B_i-A_j\ge h=1-a-b\). Thus at most one such \(D_i\) lies in a half-open interval of length \(h\). Since \(D_i\) omits its own pair, the expected number of \emph{all} \(D_i\) in that interval is at most \(1/\gamma\). Applying this \src{Zolotarev/Packing}{packing estimate} to successive intervals to the left of \(t\) yields
+\[
+ \E R\le \gamma^{-1}\sum_{j\ge0}\E(B_1-\eta-jh)_+ .
+\]
+In particular the bound involves just the upper conditional law and has no factor \(n\).
+
+\lead{The smooth term}
+Independently round \(np\) to a neighbouring integer \(K\) with \(\E K=np\). Then \(\E W_K^2=ns\) exactly. Telescope \(g(W_L)-g(W_K)\) one column at a time around \(W_{i-1}-A_i\). The coefficient
+\(\ind_{\{D_i\le t\}}-\ind_{\{i\le K\}}\) is independent of the omitted pair, so the first-order term integrates to zero. The quadratic term contains the difference \(s_1-s_0\). Keeping its sign is important.
+
+For the comparison at \(K\), replace the centered summands successively by Gaussian noise. The identity
+\(\partial_\lambda\Phi(y/\sqrt\lambda)=\tfrac12\partial_y^2\Phi(y/\sqrt\lambda)\)
+cancels the quadratic terms against the increase in variance from \(nv\) to \(nV\). The remaining errors are estimated separately on the two half-lines. Their common bound comes from the exact identity
+\[
+ V^{3/2}\rho=q\,\E|A_1-p|^3+p\,\E|B_1+q|^3 .
+\]
+Subtract the constant and linear terms of each absolute cube at zero. The linear terms integrate to zero. The constants contribute \(v^{3/2}B(p)\), so one must still allow for \((V^{3/2}-v^{3/2})B(p)\). The \src{Zolotarev/RayCosts}{two pointwise inequalities} compare the remaining cubics with the replacement errors, assigning the overshoot to the upper ray. After integration, the common part of the variances \(s_0,s_1\) and their difference are estimated separately. For \(s>0\) the last two terms of (4) then have sum \src{Zolotarev/CompareCosts}{strictly less} than \(\CQ(\rho-B(p))\). The scalar inequalities used here hold on the localized parameter ranges. For \(n\ge19\) their dependence on the sample size permits the estimates at 19 to be used throughout. If \(s=0\) the law is already binary. This proves the desired contradiction.
