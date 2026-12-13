@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=19mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,fontspec,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{203E56}\definecolor{sea}{HTML}{00685E}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={The sharp Berry–Esseen constant at every sample size},pdfauthor={Bartosz Kołodziejek and Kacper Rodziewicz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\footnotesize\sffamily\color{ink} BERRY–ESSEEN\quad / \quad I.I.D. SUMMANDS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink} KOŁODZIEJEK \enspace AND \enspace RODZIEWICZ}
+\setlength{\parindent}{0pt}
+\newcommand{\hd}[1]{\par\vspace{7pt}{\large\bfseries\color{sea}#1\par}\vspace{3pt}}
+\newcommand{\CE}{C_{\mathrm E}}
+\newcommand{\Prb}{\mathbb P}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+{\LARGE\bfseries\color{ink}The sharp Berry–Esseen constant at every sample size\par}
+\vspace{6pt}
+Let \(X_i\) be independent with common law \(P\), mean zero, variance one and \(\rho(P)=\mathbb E|X_1|^3<\infty\).
+For \(S_n=\sum_{i=1}^n X_i\) and the standard normal distribution function \(\Phi\), write
+\[
+ \Delta_n(P)=\sup_{x\in\mathbb R}\big|\Prb(S_n\le x\sqrt n)-\Phi(x)\big|,
+ \qquad C_n=\sup_P\frac{\sqrt n\,\Delta_n(P)}{\rho(P)}.
+\]
+\hd{Two-point optimality}
+For \(0<p<1\), put \(q=1-p\) and let \(Q_p\) be the law of \((B-p)/\sqrt{pq}\) for \(B\sim\mathrm{Bernoulli}(p)\).
+Restricting the supremum to \(Q_p\) gives \(C_Q(n)\). The \href{https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35/Challenge.lean\#L85-L91}{theorem formalized in Lean} gives
+\[
+ \boxed{\quad C_n=C_Q(n)<\CE\quad(n\ge1),\qquad
+ \lim_{n\to\infty} C_n=\sup_{n\ge1}C_n=\CE=\frac{3+\sqrt{10}}{6\sqrt{2\pi}}.\quad}
+\]
+The supremum over \(n\) settles Zolotarev's conjecture. The identity at each \(n\) gives a finite family of one-variable maximizations. For \(Y\sim\mathrm{Bin}(n,p)\) set \(z_k=(k-np)/\sqrt{npq}\). Then
+\[
+ C_n=\max_{0<p<1}\max_{0\le k\le n}
+ \frac{\sqrt{npq}}{p^2+q^2}\big\{\Prb(Y\le k)-\Phi(z_k)\big\}.
+\]
+Reflection \(p\mapsto1-p,\ k\mapsto n-k\) accounts for the left limits. Each term tends to zero at both endpoints, so a maximizing two-point law exists.
+\vfill
+\hd{The first thirty constants}
+The entries \(U_n\) are strict upper bounds rounded outwards. In every case \(U_n-10^{-5}<C_n<U_n\).
+The index \(k\) is the maximizing jump in the displayed convention.
+\par\vspace{5pt}
+\centerline{\includegraphics[width=.98\linewidth]{values.pdf}}
+\vspace{4pt}
+{\small\href{https://github.com/rodziewiczk/berry-esseen-c19/tree/main/values}{Interval computation.} A single jump gives the lower bound. Subdivision in \(p\) with interval bounds on the derivative gives the upper bound over every jump. These decimal bounds are separate from the Lean proof.\par}
+\vfill
+\hd{The second-order term}
+By \href{https://hexagonmath.org/2610.00147v3}{Rodziewicz and Kołodziejek, Hexagon 2610.00147v3, Theorem 9.1 and Corollary 9.3},
+\[
+ C_n=\CE-\frac{\kappa_\infty}{n}
+       -\frac{\kappa_2+A_2\,\mathrm{dist}(np_*+b,\mathbb Z)^2}{n^2}
+       +o(n^{-2}),\qquad p_*=\frac{4-\sqrt{10}}2 .
+\]
+{\footnotesize
+\[
+ b=-\frac{2590+577\sqrt{10}}{12960},\qquad
+ \sqrt{2\pi}\,(\kappa_\infty,\kappa_2,A_2)=
+ \left(\frac{867+287\sqrt{10}}{25920},\frac{3183580225+1028276063\sqrt{10}}{126978969600},
+ \frac{60+19\sqrt{10}}{30}\right).
+\]}
+The first correction is constant. The next oscillates because \(k\) is integral. This expansion is taken from the paper and lies outside the formalized statement.
+\vfill
+\hrule\vspace{4pt}
+{\footnotesize\textit{Numerical note.} The table attributed to Zolotarev in \href{https://d-nb.info/1197702695/34\#page=15}{Schulz (2016), p.~5, Table~1}, appears to contain a numerical slip at \(n=16\). It lists \(0.4078\), whereas \(C_{16}<0.40726\). This does not affect Schulz's theorem.\par}
+\end{document}

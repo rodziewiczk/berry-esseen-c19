@@ -12,7 +12,7 @@ Thus every individual sample size reduces to a binomial problem. Taking the supr
 
 [One-page statement and bounds for n = 1–30](https://github.com/rodziewiczk/berry-esseen-c19/blob/main/sharp-result.pdf) · [Five-page proof sketch](https://github.com/rodziewiczk/berry-esseen-c19/blob/main/proof-sketch.pdf)
 
-[Formal statement](https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35/Challenge.lean#L23-L91) · [Proof](https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35/Solution.lean) · [Full Palomar verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49125707976/job/151116935598)
+[Full Lean source](https://github.com/rodziewiczk/zolotarev-palomar/tree/449be8ab63350f463e8dd586dd1cc94b0fc54c35) · [Formal statement](https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35/Challenge.lean#L23-L91) · [Proof](https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35/Solution.lean) · [Full Palomar verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49125707976/job/151116935598)
 
 Palomar’s automated verification passed for `SharpIID.zolotarev` at commit `449be8ab` (submission `pgidu3rv4ylr`). We have requested registration and will add the permanent entry link as soon as it appears. In the meantime, would you be willing to sign off on the change on the strength of the formalization and the public run?
 
