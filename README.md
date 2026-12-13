@@ -10,6 +10,8 @@ $$
 
 Thus every individual sample size reduces to a binomial problem. Taking the supremum over $n$ gives Zolotarev’s conjecture in the normalization of the page.
 
+We are preparing a new Lean formalization and a new manuscript for arXiv. For now, we give a short sketch of the proof checked in the run linked below.
+
 [One-page statement and bounds for n = 1–30](https://github.com/rodziewiczk/berry-esseen-c19/blob/main/sharp-result.pdf) · [Five-page proof sketch](https://github.com/rodziewiczk/berry-esseen-c19/blob/main/proof-sketch.pdf)
 
 [Full Lean source](https://github.com/rodziewiczk/zolotarev-palomar/tree/449be8ab63350f463e8dd586dd1cc94b0fc54c35) · [Formal statement](https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35/Challenge.lean#L23-L91) · [Proof](https://github.com/rodziewiczk/zolotarev-palomar/blob/449be8ab63350f463e8dd586dd1cc94b0fc54c35/Solution.lean) · [Full Palomar verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49125707976/job/151116935598)
